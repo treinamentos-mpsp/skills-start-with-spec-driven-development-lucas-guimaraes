@@ -121,3 +121,7 @@
   configuração no validador de workflows.
 - **Revalidação esperada:** validar localmente a cadeia de workflows e executar
   novamente o Step 9 no PR, verificando seus jobs e o resultado de conclusão.
+- **Execução:** `pnpm validate:workflows`, `pnpm lint` e
+  `pnpm validate:sdd full` passaram. O PR #2 já havia sido mesclado; a tentativa
+  de execução manual na branch corrigida recebeu HTTP 403. Uma nova alteração
+  de review em PR próprio acionará novamente o Step 9.
