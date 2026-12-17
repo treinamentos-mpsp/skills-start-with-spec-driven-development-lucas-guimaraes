@@ -124,4 +124,6 @@
 - **Execução:** `pnpm validate:workflows`, `pnpm lint` e
   `pnpm validate:sdd full` passaram. O PR #2 já havia sido mesclado; a tentativa
   de execução manual na branch corrigida recebeu HTTP 403. Uma nova alteração
-  de review em PR próprio acionará novamente o Step 9.
+  de review no PR #3 acionou novamente o Step 9.
+- **Resultado:** a execução 50141946494 concluiu com sucesso os checks, publicou
+  o review e finalizou o exercício, incluindo o encerramento da issue.
