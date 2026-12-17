@@ -15,7 +15,9 @@ export function WeatherCard({ data }: WeatherCardProps) {
       <section aria-label={`Clima atual para ${location.name}`}>
         <div className="flex items-start justify-between">
           <div>
-            <h2 className="text-2xl font-bold text-gray-800">{location.name}</h2>
+            <h2 className="text-2xl font-bold text-gray-800">
+              {location.name}
+            </h2>
             <p className="text-sm text-gray-500">
               {location.admin1 ? `${location.admin1}, ` : ""}
               {location.country}
@@ -65,7 +67,10 @@ export function WeatherCard({ data }: WeatherCardProps) {
                 className="rounded-lg bg-sky-50 p-3 text-center"
                 aria-label={`${day}/${month}: máxima ${formatTemperature(daily.temperature_2m_max[index], "C")}, mínima ${formatTemperature(daily.temperature_2m_min[index], "C")}, ${condition}`}
               >
-                <time dateTime={date} className="block font-medium text-gray-700">
+                <time
+                  dateTime={date}
+                  className="block font-medium text-gray-700"
+                >
                   {day}/{month}
                 </time>
                 <span

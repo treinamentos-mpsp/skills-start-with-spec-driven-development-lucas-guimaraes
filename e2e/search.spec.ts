@@ -56,7 +56,7 @@ async function searchAndSelectCity(page: Page) {
     .click();
 }
 
-test("baseline: busca uma cidade e apresenta o clima atual", async ({
+test("baseline: busca uma cidade e apresenta o clima atual e previsão — CA5.1, CA5.2, CA5.3", async ({
   page,
 }) => {
   await searchAndSelectCity(page);

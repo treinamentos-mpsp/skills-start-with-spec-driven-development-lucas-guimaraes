@@ -92,3 +92,29 @@ representam o mesmo dia.
 
 A cobertura de F2 permanece nos testes existentes de serviço, componente e
 E2E para detectar regressão do clima atual.
+
+## Iteração por feedback
+
+### Primeira iteração
+
+- **Comando e sintoma:** `pnpm lint` encontrou diferenças de formatação em `src/components/WeatherCard.tsx` nos elementos `h2` e `time`.
+- **Hipótese:** o build, os testes unitários e o E2E estão verdes; o sintoma é apenas divergência de formatação da implementação de T10.
+- **Decisão mínima:** aplicar a formatação exigida pelo Biome em `src/components/WeatherCard.tsx`, sem alterar spec, modelo, integração, apresentação ou tasks.
+- **Artefatos derivados:** `feedback/7-day-forecast-loop.md` registra a evidência; este plano registra a decisão; o componente recebe apenas formatação.
+- **Revalidação esperada:** repetir `pnpm lint`, `pnpm build`, `pnpm test` e `pnpm test:e2e`, seguidos dos validadores SDD de feedback e full.
+
+### Segunda iteração
+
+- **Comando e sintoma:** `pnpm validate:sdd full` informou que `e2e/search.spec.ts` não referencia `CA5.1`.
+- **Hipótese:** o cenário já contém as asserções de quantidade e valores, mas falta a âncora textual exigida pela rastreabilidade.
+- **Decisão mínima:** nomear `CA5.1, CA5.2, CA5.3` no título do cenário E2E existente, sem alterar fixtures, seletores ou asserções.
+- **Artefatos derivados:** o feedback registra o sintoma e o plano registra a decisão; somente `e2e/search.spec.ts` recebe a mudança derivada.
+- **Revalidação esperada:** repetir o E2E e `pnpm validate:sdd full`.
+
+### Terceira iteração
+
+- **Comando e sintoma:** a validação full passou a exigir a âncora literal `baseline:` no cenário E2E.
+- **Hipótese:** o título contém os IDs F5, mas perdeu `baseline:`.
+- **Decisão mínima:** manter `baseline:` antes da descrição e adicionar `CA5.1, CA5.2, CA5.3` no título, sem alterar código ou comportamento.
+- **Artefatos derivados:** feedback e plano registram a decisão; somente o título do teste E2E muda.
+- **Revalidação esperada:** repetir `pnpm validate:sdd full`.
