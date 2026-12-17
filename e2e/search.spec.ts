@@ -73,12 +73,28 @@ test("baseline: busca uma cidade e apresenta o clima atual e previsão — CA5.1
   });
   const entries = forecast.getByRole("listitem");
   await expect(entries).toHaveCount(7);
-  await expect(entries.nth(0)).toHaveAccessibleName(
-    "18/12: máxima 28°C, mínima 18°C, Céu limpo",
-  );
-  await expect(entries.nth(6)).toHaveAccessibleName(
-    "24/12: máxima 24°C, mínima 14°C, Pancadas leves",
-  );
+  const expected = [
+    ["18/12", "28°C", "18°C", "Céu limpo", "☀️"],
+    ["19/12", "27°C", "17°C", "Principalmente limpo", "🌤️"],
+    ["20/12", "26°C", "16°C", "Parcialmente nublado", "⛅"],
+    ["21/12", "25°C", "15°C", "Encoberto", "☁️"],
+    ["22/12", "29°C", "19°C", "Chuva fraca", "🌧️"],
+    ["23/12", "30°C", "20°C", "Tempestade", "⛈️"],
+    ["24/12", "24°C", "14°C", "Pancadas leves", "🌦️"],
+  ];
+  for (const [
+    index,
+    [date, max, min, condition, emoji],
+  ] of expected.entries()) {
+    const entry = entries.nth(index);
+    await expect(entry.getByText(date, { exact: true })).toBeVisible();
+    await expect(entry.getByText(`Máx. ${max}`, { exact: true })).toBeVisible();
+    await expect(entry.getByText(`Mín. ${min}`, { exact: true })).toBeVisible();
+    await expect(entry.getByText(condition, { exact: true })).toBeVisible();
+    const image = entry.getByRole("img", { name: condition });
+    await expect(image).toBeVisible();
+    await expect(image).toHaveText(emoji);
+  }
 });
 
 test("CA1.4: apresenta erro quando a busca de cidades falha", async ({

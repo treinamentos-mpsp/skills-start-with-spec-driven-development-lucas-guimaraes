@@ -118,3 +118,16 @@ E2E para detectar regressão do clima atual.
 - **Decisão mínima:** manter `baseline:` antes da descrição e adicionar `CA5.1, CA5.2, CA5.3` no título, sem alterar código ou comportamento.
 - **Artefatos derivados:** feedback e plano registram a decisão; somente o título do teste E2E muda.
 - **Revalidação esperada:** repetir `pnpm validate:sdd full`.
+
+### Quarta iteração: evidência por dia
+
+- **Achado:** os testes de componente e E2E só conferem o nome acessível do
+  primeiro e último dia, sem provar texto e representação visual por entrada.
+- **Impacto:** CA5.2 e CA5.3 carecem de evidência completa para os sete dias;
+  não há mudança de contrato ou decisão arquitetural.
+- **Decisão mínima:** ampliar os testes existentes para verificar, em cada item,
+  data, máxima, mínima, descrição e imagem WMO com expectativas explícitas.
+  Preservar os dados e interceptações determinísticas, sem seletores CSS.
+- **Artefatos derivados:** registrar T12 em tasks e atualizar os testes de
+  componente e E2E; a implementação e a spec permanecem inalteradas.
+- **Revalidação esperada:** testes focados, lint, build, suítes e validadores SDD.

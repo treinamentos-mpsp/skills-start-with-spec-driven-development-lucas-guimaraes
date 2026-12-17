@@ -57,11 +57,24 @@ describe("WeatherCard", () => {
     const entries = within(forecast).getAllByRole("listitem");
 
     expect(entries).toHaveLength(7);
-    expect(entries[0]).toHaveAccessibleName(
-      "18/12: máxima 28°C, mínima 18°C, Céu limpo",
-    );
-    expect(entries[6]).toHaveAccessibleName(
-      "24/12: máxima 24°C, mínima 14°C, Pancadas leves",
-    );
+    const expected = [
+      ["18/12", "28°C", "18°C", "Céu limpo", "☀️"],
+      ["19/12", "27°C", "17°C", "Principalmente limpo", "🌤️"],
+      ["20/12", "26°C", "16°C", "Parcialmente nublado", "⛅"],
+      ["21/12", "25°C", "15°C", "Encoberto", "☁️"],
+      ["22/12", "29°C", "19°C", "Chuva fraca", "🌧️"],
+      ["23/12", "30°C", "20°C", "Tempestade", "⛈️"],
+      ["24/12", "24°C", "14°C", "Pancadas leves", "🌦️"],
+    ];
+    expected.forEach(([date, max, min, condition, emoji], index) => {
+      const entry = within(entries[index]);
+      expect(entry.getByText(date)).toBeVisible();
+      expect(entry.getByText(`Máx. ${max}`)).toBeVisible();
+      expect(entry.getByText(`Mín. ${min}`)).toBeVisible();
+      expect(entry.getByText(condition)).toBeVisible();
+      const image = entry.getByRole("img", { name: condition });
+      expect(image).toBeVisible();
+      expect(image).toHaveTextContent(emoji);
+    });
   });
 });
