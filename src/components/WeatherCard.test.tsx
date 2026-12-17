@@ -1,4 +1,4 @@
-import { render, screen } from "@testing-library/react";
+import { render, screen, within } from "@testing-library/react";
 import { describe, expect, it } from "vitest";
 import type { WeatherData } from "../types/weather";
 import { WeatherCard } from "./WeatherCard";
@@ -46,5 +46,22 @@ describe("WeatherCard", () => {
     expect(card).toHaveTextContent("Principalmente limpo");
     expect(card).toHaveTextContent("Vento: 10 km/h");
     expect(card).toHaveTextContent("Umidade: 62%");
+  });
+
+  it("CA5.1-CA5.3: apresenta exatamente sete dias com máximas, mínimas e condições", () => {
+    render(<WeatherCard data={weather} />);
+
+    const forecast = screen.getByRole("region", {
+      name: "Previsão de 7 dias para São Paulo",
+    });
+    const entries = within(forecast).getAllByRole("listitem");
+
+    expect(entries).toHaveLength(7);
+    expect(entries[0]).toHaveAccessibleName(
+      "18/12: máxima 28°C, mínima 18°C, Céu limpo",
+    );
+    expect(entries[6]).toHaveAccessibleName(
+      "24/12: máxima 24°C, mínima 14°C, Pancadas leves",
+    );
   });
 });
