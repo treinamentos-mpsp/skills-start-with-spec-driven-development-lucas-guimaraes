@@ -8,6 +8,9 @@
 - **Pendente de investigação:** foi relatado HTTP 401 no navegador. O Vite e
   ambas as APIs responderam HTTP 200 nos testes locais, mas não foi identificado
   qual endereço retornou 401 no ambiente da pessoa usuária.
+- **Resolvido:** o Step 9 apresentou `startup_failure` sem iniciar jobs. Após a
+  correção de permissões, a execução 50141946494 concluiu com sucesso. A
+  decisão e as evidências estão registradas no loop de feedback.
 
 ## Matriz de rastreabilidade
 

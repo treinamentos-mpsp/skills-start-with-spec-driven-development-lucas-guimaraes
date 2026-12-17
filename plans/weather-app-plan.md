@@ -131,3 +131,17 @@ E2E para detectar regressão do clima atual.
 - **Artefatos derivados:** registrar T12 em tasks e atualizar os testes de
   componente e E2E; a implementação e a spec permanecem inalteradas.
 - **Revalidação esperada:** testes focados, lint, build, suítes e validadores SDD.
+
+### Quinta iteração: inicialização do Step 9
+
+- **Sintoma:** o workflow do Step 9 terminou em `startup_failure` sem iniciar
+  jobs; os checks de produto e o SDD Guard passaram.
+- **Hipótese:** o workflow reutilizável de conclusão solicita escrita em
+  `contents`, mas a permissão global do chamador é somente de leitura.
+- **Decisão mínima:** manter a permissão global de leitura e conceder
+  `contents: write` e `issues: write` exclusivamente ao job reutilizável
+  `finish_exercise`. Proteger o escopo no validador da cadeia de workflows.
+- **Artefatos derivados:** feedback, T13, workflow final e validador de
+  workflows. Não há mudança da spec ou do comportamento do produto.
+- **Revalidação esperada:** `pnpm validate:workflows` e nova execução do Step 9
+  no PR, incluindo a conclusão do exercício.
