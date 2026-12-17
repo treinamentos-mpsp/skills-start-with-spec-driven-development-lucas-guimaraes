@@ -99,6 +99,11 @@ for (const expected of [
 ]) {
   requireText(finalWorkflow, expected, "9-last-step.yml");
 }
+requireText(
+  finalWorkflow,
+  "  finish_exercise:\n    name: Finish Exercise\n    needs: [find_exercise, post_review_content]\n    permissions:\n      contents: write\n      issues: write\n    uses: skills/exercise-toolkit/.github/workflows/finish-exercise.yml@v0.9.1",
+  "9-last-step.yml: permissões de conclusão",
+);
 if (finalWorkflow.includes("gh workflow enable")) {
   throw new Error("9-last-step.yml: Step 9 não deve habilitar outro step");
 }

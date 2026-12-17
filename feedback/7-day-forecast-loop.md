@@ -109,3 +109,15 @@
   `pnpm build` verdes; `pnpm test` com 23 testes aprovados e `pnpm test:e2e`
   com 4 testes aprovados; `pnpm validate:sdd review` e `pnpm validate:sdd full`
   verdes.
+
+## Quinta iteração: inicialização do Step 9
+
+- **Sensor:** execução do Step 9 no PR #2 terminou em `startup_failure`, sem
+  jobs ou logs de job; o SDD Guard do mesmo PR passou.
+- **Hipótese:** o workflow chamador concede `contents: read`, enquanto o
+  workflow reutilizável de conclusão requer `contents: write` e `issues: write`.
+- **Decisão de planejamento:** conceder essas duas permissões apenas ao job
+  `finish_exercise`, mantendo as permissões globais inalteradas; proteger essa
+  configuração no validador de workflows.
+- **Revalidação esperada:** validar localmente a cadeia de workflows e executar
+  novamente o Step 9 no PR, verificando seus jobs e o resultado de conclusão.

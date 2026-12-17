@@ -180,6 +180,9 @@ jobs:
   finish_exercise:
     name: Finish Exercise
     needs: [find_exercise, post_review_content]
+    permissions:
+      contents: write
+      issues: write
     uses: skills/exercise-toolkit/.github/workflows/finish-exercise.yml@v0.9.1
     with:
       issue-url: ${{ needs.find_exercise.outputs.issue-url }}
