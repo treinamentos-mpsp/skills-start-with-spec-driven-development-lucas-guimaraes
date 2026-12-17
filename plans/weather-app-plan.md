@@ -67,7 +67,7 @@ primeiro este plano e coordena os deltas derivados antes de nova implementação
 | `WeatherData` | Acrescentar `daily` com arrays de data, máxima, mínima e código WMO |
 | Open-Meteo Forecast | Solicitar `daily=temperature_2m_max,temperature_2m_min,weather_code`, `timezone=auto` e `forecast_days=7` |
 | `WeatherCard` | Preservar a região de clima atual e acrescentar uma região acessível com sete entradas diárias |
-| Testes | Usar fixtures com valores distintos e provar serviço, componente e jornada E2E |
+| Testes | Usar fixtures com valores distintos e provar serviço, componente e jornada E2E. Extensões de `WeatherData` devem atualizar todas as fixtures tipadas. |
 
 Os arrays de `daily` são relacionados pelo mesmo índice: `time[i]`,
 `temperature_2m_max[i]`, `temperature_2m_min[i]` e `weather_code[i]`
